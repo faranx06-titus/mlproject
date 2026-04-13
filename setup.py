@@ -1,12 +1,21 @@
 from setuptools import find_packages,setup
 from typing import List
 
+def get_requirements(file_path):
+    requirements = []
+    with open(file_path) as f:
+        requirements = f.readlines()
+        requirements = [req.replace("\n", "") for req in requirements]
 
-HYPEN_E_DOT='-e .'
+        if "-e ." in requirements:
+            requirements.remove("-e .")
+
+    return requirements
+'''HYPEN_E_DOT='-e .'
 def get_requirements(file_path:str)->List[str]:
-    '''
-    function will return list of requirements
-    '''
+    
+    #function will return list of requirements
+    
 
     requirements=[]
     with open(file_path) as file_obj:
@@ -16,7 +25,7 @@ def get_requirements(file_path:str)->List[str]:
         if HYPEN_E_DOT in requirements:
             requirements.remove(HYPEN_E_DOT)
 
-    return requirements
+    return requirements'''
 
 
 setup(
